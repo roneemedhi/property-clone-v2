@@ -2,7 +2,7 @@
 
 > Pick a floor. Fly home. An original, free reimagining of the interactive property website concept.
 
-**Live Production App:** pending Ronee's approval (not yet published)
+**Live Production App:** https://property2.productbyronee.me
 **Full Executive Portfolio:** https://productbyronee.me
 
 ## Overview
@@ -45,5 +45,37 @@ Vite + vanilla JavaScript + Canvas 2D. No external fonts/APIs. Truthful stack �
 ## Run
 `npm install && npm run dev` · Test: `npm test` · Build: `npm run build`
 
-## Architecture
-`src/data.js` (floors/rooms/KB/logic, unit-tested) → `src/main.js` (UI + canvas) → `src/style.css` (design tokens). Hosting target after approval: GitHub first, then Cloudflare Pages.
+## Architecture (separation of concerns)
+`src/main.js` only wires components together. Each concern lives in its own module:
+
+```
+src/
+  main.js                  composition root: store + component wiring only
+  components/              view markup + event binding, one component per file
+    Header.js              brand, nav, day/night toggle
+    Hero.js                hero copy, CTAs, stats (composes TowerCanvas)
+    TowerCanvas.js         canvas tower rendering + stage card (pure view)
+    FloorPicker.js         floor grid, selection, fly-in zoom animation
+    RoomExplorer.js        room chips + detail card
+    AskProperty.js         Q&A panel (logic delegated to qaService)
+    EnquiryBrief.js        brief panel (logic delegated to briefService)
+    Footer.js              build-notes panel + footer
+  services/                business logic, no DOM
+    qaService.js           grounded knowledge-base retrieval + fallback
+    briefService.js        enquiry brief drafting
+  state/
+    store.js               tiny observable store (selectedFloor/Room, night, zoom)
+  data/                    content only, no logic
+    floors.js  rooms.js  knowledge.js
+  utils/
+    sanitise.js            XSS-safe text cleaning
+    format.js              area / floor label formatting
+  styles/
+    tokens.css             design tokens + night theme variables
+    layout.css             page structure, grids, breakpoints
+    components.css         per-component styles
+    index.css              style entry point (tokens → layout → components)
+tests/run.mjs              unit tests for data, services, utils, store
+```
+
+Data flows one way: components write to the store, subscribed components re-render from store state; services are pure functions over `data/` + `utils/`. Hosted on Cloudflare Pages (GitHub repo `property-clone-v2`).
