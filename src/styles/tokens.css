@@ -1,0 +1,20 @@
+/* Design tokens: colour, type, theme variants. */
+:root {
+  --ink: #1d2738;
+  --ivory: #f7f2e7;
+  --brass: #c9973f;
+  --sage: #5c7261;
+  --card: #fffdf7;
+  --muted: #667085;
+  --line: #e3d9c4;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body.night {
+  --ivory: #10182b;
+  --ink: #f2ead8;
+  --card: #182238;
+  --muted: #a9b2c6;
+  --line: #2b3857;
+}
