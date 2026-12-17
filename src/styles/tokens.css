@@ -1,20 +1,29 @@
-/* Design tokens: colour, type, theme variants. */
+/* Design tokens (redesign 17 Dec 2026): emerald dusk, champagne gold, warm ivory.
+   Original identity; variable names kept so every component keeps working. */
 :root {
-  --ink: #1d2738;
-  --ivory: #f7f2e7;
-  --brass: #c9973f;
-  --sage: #5c7261;
-  --card: #fffdf7;
-  --muted: #667085;
-  --line: #e3d9c4;
+  --ink: #f6efdd;
+  --ink-soft: #ddd2b8;
+  --bg: #0a1f1c;
+  --bg-2: #0e2a25;
+  --card: #122e29;
+  --card-2: #173830;
+  --brass: #c9a24b;
+  --brass-2: #e6c87a;
+  --crimson: #b4552d;
+  --crimson-glow: rgba(230, 160, 80, .34);
+  --turquoise: #38d9b0;
+  --muted: #a8b8a6;
+  --line: rgba(230, 200, 122, .30);
+  --line-soft: rgba(246, 239, 221, .13);
   --serif: Georgia, 'Times New Roman', serif;
   --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --shadow: 0 40px 90px rgba(0, 0, 0, .5);
 }
 
 body.night {
-  --ivory: #10182b;
-  --ink: #f2ead8;
-  --card: #182238;
-  --muted: #a9b2c6;
-  --line: #2b3857;
+  --bg: #05120f;
+  --bg-2: #081a16;
+  --card: #0b201b;
+  --card-2: #102922;
+  --crimson-glow: rgba(230, 140, 60, .48);
 }
