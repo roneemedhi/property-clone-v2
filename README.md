@@ -2,8 +2,8 @@
 
 > Pick a floor. Fly home. An original, free reimagining of the interactive property website concept.
 
-**Live Production App:** https://property2.productbyronee.me
-**Full Executive Portfolio:** https://productbyronee.me
+🚀 **Live Interactive Demo:** [Launch App](https://property2.productbyronee.me)  
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 ## Overview
 DIRECT: buyers cannot picture life on a specific floor → 60-second aha: pick floor, fly-in zoom, day→dusk windows. CONNECT: local knowledge base only, no API keys. CREATE: minimal Vite/vanilla + canvas. CHECK: unit tests + build + flow checklist below. Completely free — no Razorpay, pricing or payment gates.
