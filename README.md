@@ -9,6 +9,8 @@ Buyers cannot picture life on a specific floor from a flat listing. Pick a floor
 
 ![Aurora Heights Reimagined — Free Property Explorer live demo home screen](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Overview
 
 An interactive property explorer with an animated canvas tower, floor picker, room explorer and a local ask-the-property knowledge base. Demo figures are labelled illustrative; this is not an official project site, and the enquiry brief builder drafts locally and sends nothing.
