@@ -1,5 +1,6 @@
 /* Layout: cinematic chapters, full-viewport hero, fluid to 1560px. */
 * { box-sizing: border-box; }
+img, video, canvas, svg { max-width: 100%; }
 html { scroll-behavior: smooth; }
 
 body {
@@ -12,6 +13,7 @@ body {
     repeating-linear-gradient(0deg, rgba(230,200,122,.035) 0 1px, transparent 1px 72px),
     linear-gradient(180deg, var(--bg), var(--bg-2) 45%, var(--bg));
   color: var(--ink);
+  background-color: var(--bg);
   overflow-x: hidden;
   transition: background .6s;
 }
@@ -25,7 +27,7 @@ body::after {
   z-index: 40;
   opacity: .5;
   background:
-    radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0,0,0,.5)),
+    radial-gradient(120% 90% at 50% 40%, transparent 55%, var(--vignette)),
     repeating-conic-gradient(rgba(255,255,255,.016) 0 .0001turn, transparent .0002turn .0004turn);
   mix-blend-mode: overlay;
 }
@@ -39,7 +41,8 @@ header {
   align-items: center;
   gap: 1rem;
   padding: .8rem clamp(1rem, 4vw, 3rem);
-  background: linear-gradient(180deg, rgba(5,18,15,.86), rgba(5,18,15,.38) 75%, transparent);
+  background: linear-gradient(180deg, var(--header-1), var(--header-2) 78%, transparent);
+  flex-wrap: wrap;
   backdrop-filter: blur(10px);
 }
 
@@ -57,11 +60,12 @@ main { width: min(1560px, 100%); margin: auto; }
 .hero .stage {
   position: absolute;
   inset: 0 0 0 auto;
-  width: min(62%, 980px);
+  width: min(54%, 980px);
   z-index: 0;
 }
 .hero-copy { position: relative; z-index: 2; max-width: 44rem; }
 .scroll-cue {
+  display: inline-flex; align-items: center; min-height: 48px; padding: .4rem .8rem;
   position: absolute;
   left: 50%; bottom: 1.4rem;
   transform: translateX(-50%);
@@ -94,26 +98,31 @@ main { width: min(1560px, 100%); margin: auto; }
 }
 .chapter-head { max-width: 46rem; margin-bottom: clamp(1.8rem, 4vh, 3rem); position: relative; z-index: 1; }
 .panel {
-  background: linear-gradient(160deg, var(--card-2), var(--card));
+  background-color: var(--card);
+  background-image: linear-gradient(160deg, var(--card-2), var(--card));
   border: 1px solid var(--line-soft);
   border-radius: 24px;
   padding: clamp(1.2rem, 3vw, 2.2rem);
   box-shadow: var(--shadow);
   position: relative; z-index: 1;
 }
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+main > .panel, main > .grid2 { margin: 1.2rem clamp(1rem, 4vw, 3rem); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: start; }
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
 
 /* Reveal on scroll */
 .reveal { opacity: 0; transform: translateY(36px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
 .reveal.in { opacity: 1; transform: none; }
 
-footer { text-align: center; color: var(--muted); padding: 3rem 1rem 4rem; border-top: 1px solid var(--line-soft); }
+footer { text-align: center; color: var(--muted); padding: 3rem 1rem 2rem; border-top: 1px solid var(--line-soft); }
+/* Existing site footer, styles moved out of inline attributes for CSP. */
+.rm-footer { padding: 28px 16px 34px; text-align: center; font-size: .88rem; line-height: 1.6; color: var(--muted); border-top: 1px solid var(--line-soft); margin-top: 48px; }
+.rm-footer a { color: inherit; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 .25rem; }
 
 @media (max-width: 900px) {
   .grid2, .grid3 { grid-template-columns: 1fr; }
-  nav { display: none; }
-  .hero { padding-top: 6.5rem; align-items: start; }
+  header nav { display: none; }
+  .hero { padding-top: 7.5rem; align-items: start; display: flex; flex-direction: column; }
   .hero .stage { position: relative; width: 100%; height: 58svh; margin-top: 2rem; order: 2; }
   .hero-copy { order: 1; }
 }

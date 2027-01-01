@@ -5,7 +5,7 @@ import { formatArea } from '../utils/format.js';
 // the tower zoom (fly-in) through store state.
 export function FloorPicker() {
   return `
-<section class="panel">
+<section class="panel" id="floors-ch">
   <h2>01 — Choose your floor</h2>
   <div class="floors" id="floors"></div>
 </section>`;
@@ -26,7 +26,7 @@ export function mountFloorPicker(root, store) {
   const render = ({ selectedFloor }) => {
     container.innerHTML = FLOORS.map(
       (f) => `
-      <button class="floor ${f.floor === selectedFloor.floor ? 'on' : ''}" data-f="${f.floor}">
+      <button type="button" class="floor ${f.floor === selectedFloor.floor ? 'on' : ''}" data-f="${f.floor}" aria-pressed="${f.floor === selectedFloor.floor}">
         <strong>${f.floor}</strong>
         <span>${f.type}</span>
         <small>${formatArea(f.area)} · ${f.view}</small>

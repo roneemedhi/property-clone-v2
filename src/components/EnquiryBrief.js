@@ -9,9 +9,9 @@ export function EnquiryBrief() {
   <p class="muted">Drafts a message on your device. It sends nothing — copy it wherever you like.</p>
   <label>Your name<input id="bName" maxlength="60" placeholder="e.g. Asha"></label>
   <label>I want to know about<input id="bInterest" maxlength="80" placeholder="a site visit this weekend"></label>
-  <button class="btn" id="makeBrief">Build my brief</button>
+  <button type="button" class="btn" id="makeBrief">Build my brief</button>
   <textarea id="briefOut" rows="4" readonly aria-label="Your enquiry brief"></textarea>
-  <button class="btn ghost" id="copyBrief">Copy brief</button>
+  <button type="button" class="btn ghost" id="copyBrief">Copy brief</button>
 </article>`;
 }
 

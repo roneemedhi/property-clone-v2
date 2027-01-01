@@ -1,6 +1,45 @@
-/* Design tokens (redesign 17 Dec 2026): emerald dusk, champagne gold, warm ivory.
-   Original identity; variable names kept so every component keeps working. */
+/* Design tokens: emerald dusk, champagne gold, warm ivory.
+   Semantic tokens with a light theme (default) and a dark theme selected by
+   the pre-paint script in public/theme.js (data-theme on <html>). Text pairs
+   meet WCAG AA in both themes (tests/theme-contrast.test.mjs). The existing
+   day/night scene toggle (body.night) only changes the tower scene and, in
+   dark theme, deepens the page background. */
 :root {
+  --ink: #14231f;
+  --ink-soft: #33463f;
+  --bg: #f7f1e3;
+  --bg-2: #efe6d2;
+  --card: #fffaf0;
+  --card-2: #fdf3df;
+  --brass: #8a6420;
+  --brass-2: #7c5a14;
+  --crimson: #b4552d;
+  --crimson-glow: rgba(230, 160, 80, .28);
+  --turquoise: #0b6e57;
+  --muted: #43564e;
+  --line: rgba(20, 35, 31, .38);
+  --line-soft: rgba(20, 35, 31, .18);
+  --surface: rgba(255, 250, 240, .92);
+  --surface-2: rgba(253, 243, 223, .95);
+  --header-1: rgba(247, 241, 227, .94);
+  --header-2: rgba(247, 241, 227, .72);
+  --input-bg: #ffffff;
+  --ghost-bg: rgba(255, 250, 240, .72);
+  --answer-bg: rgba(11, 110, 87, .10);
+  --answer-line: rgba(11, 110, 87, .45);
+  --btn-1: #e6c87a;
+  --btn-2: #c9a24b;
+  --btn-ink: #171106;
+  --btn-line: #8a6420;
+  --vignette: rgba(20, 35, 31, .16);
+  --title-shadow: none;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --shadow: 0 24px 60px rgba(20, 35, 31, .18);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
   --ink: #f6efdd;
   --ink-soft: #ddd2b8;
   --bg: #0a1f1c;
@@ -13,14 +52,27 @@
   --crimson-glow: rgba(230, 160, 80, .34);
   --turquoise: #38d9b0;
   --muted: #a8b8a6;
-  --line: rgba(230, 200, 122, .30);
-  --line-soft: rgba(246, 239, 221, .13);
-  --serif: Georgia, 'Times New Roman', serif;
-  --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --line: rgba(230, 200, 122, .38);
+  --line-soft: rgba(246, 239, 221, .16);
+  --surface: rgba(18, 46, 41, .88);
+  --surface-2: rgba(23, 56, 48, .92);
+  --header-1: rgba(5, 18, 15, .92);
+  --header-2: rgba(5, 18, 15, .62);
+  --input-bg: rgba(5, 18, 15, .72);
+  --ghost-bg: rgba(10, 31, 28, .55);
+  --answer-bg: rgba(56, 217, 176, .10);
+  --answer-line: rgba(56, 217, 176, .40);
+  --btn-1: #e6c87a;
+  --btn-2: #c9a24b;
+  --btn-ink: #171106;
+  --btn-line: #c9a24b;
+  --vignette: rgba(0, 0, 0, .5);
+  --title-shadow: 0 18px 60px rgba(0, 0, 0, .7);
   --shadow: 0 40px 90px rgba(0, 0, 0, .5);
+  color-scheme: dark;
 }
 
-body.night {
+:root[data-theme="dark"] body.night {
   --bg: #05120f;
   --bg-2: #081a16;
   --card: #0b201b;
