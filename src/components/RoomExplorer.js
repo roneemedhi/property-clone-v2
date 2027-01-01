@@ -16,13 +16,14 @@ export function mountRoomExplorer(root, store) {
 
   const render = ({ selectedRoom }) => {
     buttons.innerHTML = ROOMS.map(
-      (r) => `<button class="chip ${r.id === selectedRoom.id ? 'on' : ''}" data-r="${r.id}">${r.name}</button>`,
+      (r) => `<button type="button" class="chip ${r.id === selectedRoom.id ? 'on' : ''}" data-r="${r.id}" aria-pressed="${r.id === selectedRoom.id}">${r.name}</button>`,
     ).join('');
     buttons.querySelectorAll('[data-r]').forEach((button) => {
       button.addEventListener('click', () => {
         store.setState({ selectedRoom: ROOMS.find((r) => r.id === button.dataset.r) });
       });
     });
+    card.dataset.room = selectedRoom.id;
     card.innerHTML = `
       <h3>${selectedRoom.name}</h3>
       <p>${selectedRoom.desc}</p>

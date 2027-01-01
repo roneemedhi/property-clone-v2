@@ -47,3 +47,13 @@ Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING
 ## Licence
 
 MIT, see [LICENSE](LICENSE).
+
+## Accessibility and themes
+
+Light and dark themes use semantic design tokens and meet WCAG AA text
+contrast in both. The theme choice is applied before first paint by the
+external `public/theme.js` script (saved choice, else system preference) and
+can be changed with the header theme toggle. `public/_headers` sets a content
+security policy with external scripts only. The existing canvas tower and room
+explorer spatial view is kept because picturing a specific floor is the point
+of this demo; no new 3D was added in the Batch 10 audit.

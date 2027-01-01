@@ -8,10 +8,10 @@ export function AskProperty() {
 <article class="panel" id="ask">
   <h2>03 — Ask the property</h2>
   <p class="muted">Local retrieval demo (RAG concept): answers are grounded in a small on-device knowledge base, no API keys, nothing leaves your browser.</p>
-  <div class="chips">${SUGGESTED_QUESTIONS.map((q) => `<button class="chip">${q}</button>`).join('')}</div>
+  <div class="chips">${SUGGESTED_QUESTIONS.map((q) => `<button type="button" class="chip">${q}</button>`).join('')}</div>
   <form id="askForm">
     <input id="q" maxlength="140" placeholder="Ask about floors, rooms, amenities…" aria-label="Your question">
-    <button class="btn">Ask</button>
+    <button type="submit" class="btn">Ask</button>
   </form>
   <p class="answer" id="ans" aria-live="polite"></p>
 </article>`;

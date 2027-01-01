@@ -1,0 +1,20 @@
+import assert from "node:assert";
+import { readFileSync, readdirSync } from "node:fs";
+import { clampNumber, formatArea, floorLabel } from "../src/utils/format.js";
+import { buildBrief } from "../src/services/briefService.js";
+// No numeric inputs in the UI; internal numeric values clamp to 0-1,000,000.
+assert.equal(clampNumber(2000000), 1000000);
+assert.equal(clampNumber(-5), 0);
+assert.equal(clampNumber("nope"), 0);
+assert.equal(clampNumber(Infinity), 0);
+assert.equal(formatArea(1738), "1738 sq ft");
+assert.equal(formatArea(NaN), "0 sq ft");
+assert.equal(floorLabel({ floor: 16, unit: "A" }), "Floor 16 \u00b7 Unit A");
+assert.match(buildBrief({ name: "Asha", floor: 99999999, interest: "tour" }), /Floor 1000000/);
+assert.match(buildBrief({ name: "Asha", floor: "x", interest: "tour" }), /Floor 16/);
+assert.doesNotMatch(buildBrief({ name: "<b>Asha</b>", floor: -3, interest: "tour" }), /NaN|Infinity|</);
+let src = "";
+for (const f of readdirSync("src/components")) src += readFileSync("src/components/" + f, "utf8");
+assert.ok(!/type="number"/.test(src), "no numeric inputs");
+assert.ok(/maxlength="140"/.test(src) && /maxlength="60"/.test(src), "text length limits kept");
+console.log("property-clone-v2 edge tests passed");
